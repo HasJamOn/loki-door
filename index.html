@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Loki</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#5fa9b3">
+<script>
+// Opened from the home screen: straight on to him. Opened in a browser: stays, so that it can be put on the home screen.
+const HIM = "https://claude.ai/artifact/PjcCwdUrk3ME5QpSzQbFHh";
+if (location.search === "?go" || matchMedia("(display-mode: standalone)").matches || navigator.standalone) location.replace(HIM);
+</script>
+<link rel="manifest" href="loki.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Loki">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px max(20px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom));background:#5fa9b3;color:#1d0f2a;font:600 18px/1.4 ui-rounded,"SF Pro Rounded",Nunito,Roboto,system-ui,sans-serif;text-align:center}
+img{width:min(62vw,280px);height:auto;border-radius:24%;display:block}h1{margin:0;font-size:34px;line-height:1}p{margin:0;max-width:30ch}
+a,button{font:800 18px/1.2 inherit;font-family:inherit;min-height:54px;min-width:min(76vw,300px);padding:14px 20px;border-radius:16px;border:0;display:grid;place-items:center;text-decoration:none;cursor:pointer}
+button{background:#f0a92c;color:#2b1705}button[hidden]{display:none}a{background:#4a2036;color:#fff}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style></head><body>
+<img src="icon-512.png" width="512" height="512" alt="Loki, a small clay trickster with antlers, looks over his cloak">
+<h1>Loki</h1>
+<button type="button" id="put" hidden>Put him on my home screen</button>
+<p id="how">Open your browser's menu and choose <b>Add to Home screen</b>.</p>
+<a href="https://claude.ai/artifact/PjcCwdUrk3ME5QpSzQbFHh">Go to Loki</a>
+<script>
+let ask = null; const put = document.getElementById("put"), how = document.getElementById("how");
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; put.hidden = false; how.hidden = true });
+put.onclick = async () => { if (!ask) return; ask.prompt(); await ask.userChoice.catch(() => 0); ask = null; put.hidden = true; how.hidden = false };
+addEventListener("appinstalled", () => { put.hidden = true; how.hidden = false; how.textContent = "He's on your home screen now." });
+</script></body></html>
